@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>River Waste Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section class="auth-screen visible" id="auth-screen">
+      <div class="auth-panel">
+        <div class="auth-brand"><span class="brand-mark">♻</span><strong>River Waste<br /><small>Tracker</small></strong></div>
+        <p class="eyebrow">ระบบจัดการขยะชุมชนริมน้ำ</p>
+        <h1 id="auth-title">เข้าสู่ระบบ</h1>
+        <p class="auth-subtitle" id="auth-subtitle">เข้าสู่ระบบเพื่อจัดการข้อมูลขยะของชุมชน</p>
+        <form id="auth-form">
+          <label>อีเมล<input id="auth-email" type="email" placeholder="you@example.com" required /></label>
+          <label>รหัสผ่าน<input id="auth-password" type="password" placeholder="อย่างน้อย 6 ตัวอักษร" minlength="6" required /></label>
+          <button class="primary-btn" type="submit" id="auth-submit">เข้าสู่ระบบ</button>
+        </form>
+        <p class="auth-message" id="auth-message" role="status"></p>
+        <button class="auth-switch" id="auth-switch" type="button">ยังไม่มีบัญชี? สมัครสมาชิก</button>
+        <p class="setup-note" id="setup-note">กรุณาใส่ค่า Supabase ในไฟล์ <code>supabase-config.js</code> ก่อนใช้งาน</p>
+      </div>
+    </section>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" data-page="home">
+          <span class="brand-mark">♻</span>
+          <span><strong>River Waste</strong><small>Tracker</small></span>
+        </a>
+        <nav class="main-nav" aria-label="เมนูหลัก">
+          <button class="nav-link active" data-page="home">หน้าหลัก</button>
+          <button class="nav-link" data-page="record">บันทึกข้อมูล</button>
+          <button class="nav-link" data-page="types">ประเภทขยะ</button>
+          <button class="nav-link" data-page="tracking">ติดตามข้อมูล</button>
+          <button class="nav-link" data-page="report">สรุปรายงาน</button>
+        </nav>
+        <div class="profile-area"><span class="user-email" id="user-email"></span><button class="profile-btn" id="logout-btn" aria-label="ออกจากระบบ">↪</button></div>
+      </header>
+
+      <main>
+        <section id="home" class="page active-page">
+          <div class="hero-copy">
+            <div>
+              <p class="eyebrow">ระบบจัดการขยะชุมชนริมน้ำ</p>
+              <h1>ภาพรวมข้อมูลขยะ<br /><span>ในตลาดริมน้ำ</span></h1>
+              <p class="hero-desc">ติดตามและจัดการข้อมูลขยะอย่างเป็นระบบ เพื่อชุมชนที่สะอาดและยั่งยืน</p>
+            </div>
+            <div class="leaf-art" aria-hidden="true">🍃</div>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card blue"><span class="stat-icon">🗑️</span><div><small>ขยะทั้งหมด</small><strong id="stat-total">0 <em>กก.</em></strong></div></article>
+            <article class="stat-card green"><span class="stat-icon">♻️</span><div><small>ขยะรีไซเคิล</small><strong id="stat-recycle">0 <em>กก.</em></strong></div></article>
+            <article class="stat-card orange"><span class="stat-icon">🗑</span><div><small>ขยะทั่วไป</small><strong id="stat-general">0 <em>กก.</em></strong></div></article>
+            <article class="stat-card mint"><span class="stat-icon">🍃</span><div><small>ขยะอินทรีย์</small><strong id="stat-organic">0 <em>กก.</em></strong></div></article>
+          </div>
+          <div class="home-grid">
+            <div class="welcome-card">
+              <span class="megaphone">📣</span>
+              <div><strong>ร่วมกันจัดการขยะ</strong><p>เพื่อรักษาความสะอาดของตลาดริมน้ำ</p></div>
+              <button class="primary-btn" data-page="record">+ บันทึกข้อมูล</button>
+            </div>
+            <div class="quick-card">
+              <div class="quick-title"><span>⚡</span><strong>เมนูด่วน</strong></div>
+              <div class="quick-actions"><button data-page="record">📝<span>บันทึกข้อมูล</span></button><button data-page="tracking">🔎<span>ติดตามข้อมูล</span></button><button data-page="report">📊<span>ดูรายงาน</span></button></div>
+            </div>
+          </div>
+          <div class="river-scene" aria-label="ภาพบรรยากาศตลาดริมน้ำ"><span class="sun">☀</span><span class="hills">⌁⌁⌁⌁⌁</span><span class="boat">🛶</span></div>
+        </section>
+
+        <section id="record" class="page"><div class="section-heading"><p class="eyebrow">จัดการข้อมูล</p><h2>📝 บันทึกข้อมูลขยะ</h2><p>เพิ่มข้อมูลขยะจากจุดเก็บขยะในชุมชน</p></div><form class="form-card" id="waste-form"><label>วันที่บันทึก<input type="date" required /></label><label>ประเภทขยะ<select required><option value="">กรุณาเลือกประเภทขยะ</option><option>ขยะทั่วไป</option><option>ขยะรีไซเคิล</option><option>ขยะอินทรีย์</option><option>ขยะอันตราย</option></select></label><label>ปริมาณ (กก.)<input type="number" min="0" placeholder="เช่น 5" required /></label><label>สถานที่จัดเก็บ<select><option>ตลาดริมน้ำ</option><option>ท่าเรือชุมชน</option><option>วัดริมน้ำ</option></select></label><label class="full">หมายเหตุ<textarea placeholder="เช่น ขยะจากร้านอาหาร"></textarea></label><button class="primary-btn full" type="submit">💾 บันทึกข้อมูล</button></form></section>
+
+        <section id="types" class="page"><div class="section-heading"><p class="eyebrow">แยกขยะให้ถูกวิธี</p><h2>♻ ประเภทของขยะ</h2></div><div class="type-grid"><article class="type-card general"><span>🗑️</span><div><h3>ขยะทั่วไป</h3><p>ถุงพลาสติกและของแข็งทั่วไป</p></div></article><article class="type-card recycle"><span>♻️</span><div><h3>ขยะรีไซเคิล</h3><p>ขวดพลาสติก กระดาษ และกระป๋อง</p></div></article><article class="type-card organic"><span>🍃</span><div><h3>ขยะอินทรีย์</h3><p>เศษอาหารและเปลือกผลไม้</p></div></article><article class="type-card danger"><span>☠️</span><div><h3>ขยะอันตราย</h3><p>ถ่านไฟฉายและหลอดไฟ</p></div></article></div></section>
+
+        <section id="tracking" class="page"><div class="section-heading"><p class="eyebrow">ข้อมูลล่าสุด</p><h2>🔎 ติดตามข้อมูลขยะ</h2><p>ค้นหาและตรวจสอบข้อมูลการจัดเก็บย้อนหลัง</p></div><div class="table-card"><div class="search-row"><input id="search" placeholder="ค้นหาด้วยวันที่ หรือประเภทขยะ..." /><button class="primary-btn" id="search-btn">ค้นหา</button></div><div class="table-wrap"><table><thead><tr><th>วันที่บันทึก</th><th>ประเภทขยะ</th><th>ปริมาณ (กก.)</th><th>สถานที่จัดเก็บ</th><th>หมายเหตุ</th></tr></thead><tbody id="waste-table"><tr><td colspan="5" class="empty-state">กำลังโหลดข้อมูล...</td></tr></tbody></table></div></div></section>
+
+        <section id="report" class="page"><div class="section-heading"><p class="eyebrow">สรุปผลการจัดเก็บ</p><h2>📊 สรุปข้อมูลขยะ</h2></div><div class="report-card"><div class="donut" id="report-donut"><div><strong id="report-total">0</strong><span>กก.</span></div></div><div class="legend"><p><i class="dot blue-dot"></i>ขยะทั่วไป <b id="report-general">0 กก.</b></p><p><i class="dot green-dot"></i>ขยะรีไซเคิล <b id="report-recycle">0 กก.</b></p><p><i class="dot orange-dot"></i>ขยะอินทรีย์ <b id="report-organic">0 กก.</b></p><p><i class="dot red-dot"></i>ขยะอันตราย <b id="report-danger">0 กก.</b></p></div></div></section>
+      </main>
+      <footer>River Waste Tracker · ร่วมกันดูแลชุมชนของเราให้สะอาดและน่าอยู่ 🌱</footer>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
